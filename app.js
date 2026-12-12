@@ -73,19 +73,21 @@
     const groups = new Map();
     for (const i of services) groups.set(i.group, [...(groups.get(i.group) || []), i]);
     const order = ["쇼핑", "금융", "통신과 공공", "교육", "그 외"];
+    const tab = (group) => $("groups").append(el("label", {}, el("input", { type: "radio", name: "group", value: group, checked: group === shown, onchange: () => { shown = group; $("find").value = ""; search(); } }), el("span", {}, group)));
+    tab("전체");
     for (const [group, list] of [...groups].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))) {
       list.sort((a, b) => a.name.localeCompare(b.name, "ko"));
-      $("groups").append(el("label", {}, el("input", { type: "radio", name: "group", value: group, checked: group === shown, onchange: () => { shown = group; $("find").value = ""; search(); } }), el("span", {}, group)));
+      tab(group);
       $("picker").append(el("fieldset", { "data-group": group }, el("legend", {}, group), el("div", { class: "options" },
         ...list.map((i) => el("label", { "data-for": i.id }, pickBox(i), logo(i), el("span", {}, i.name))))));
     }
   }
 
   // 자리가 움직이지 않게 숨기지 않고, 더 고를 것이 없으면 누를 수 없게만 한다.
-  const inGroup = () => services.filter((i) => i.group === shown);
+  const inGroup = () => services.filter((i) => shown === "전체" || i.group === shown);
   function showPickAll() {
     $("pick-all").disabled = !!$("find").value.trim() || inGroup().every((i) => picked.has(i.id));
-    $("pick-all").setAttribute("aria-label", `${shown} 전체 선택`);
+    $("pick-all").setAttribute("aria-label", shown === "전체" ? "모든 서비스 선택" : `${shown} 전체 선택`);
   }
 
   function search() {
@@ -94,10 +96,11 @@
     for (const f of document.querySelectorAll("#picker fieldset")) {
       const labels = [...f.querySelectorAll("label")];
       for (const l of labels) l.hidden = !hit.has(l.dataset.for);
-      f.hidden = labels.every((l) => l.hidden) || (!q && f.dataset.group !== shown);
+      f.hidden = labels.every((l) => l.hidden) || (!q && shown !== "전체" && f.dataset.group !== shown);
     }
     $("groups").hidden = !!q;
-    $("picker").classList.toggle("searching", !!q);
+    // 여러 분류가 함께 보일 때는 분류 이름을 보여준다.
+    $("picker").classList.toggle("searching", !!q || shown === "전체");
     showPickAll();
     $("none").hidden = hit.size > 0;
     $("none-word").textContent = `‘${q}’`;
