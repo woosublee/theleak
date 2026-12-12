@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://t1.kakaocdn.net; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action https://sharer.kakao.com">
+<meta name="referrer" content="no-referrer">
+<title>더리크 | 개인정보 유출 현황</title>
+<meta name="description" content="사용하거나 가입했던 서비스에서 어떤 개인정보가 유출됐는지 확인해보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더리크">
+<meta property="og:title" content="더리크 | 개인정보 유출 현황">
+<meta property="og:description" content="사용하거나 가입했던 서비스에서 어떤 개인정보가 유출됐는지 확인해보세요.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.5' fill='%233182f6'/%3E%3Cpath d='M11.500 14.500v-3a4.500 4.500 0 0 1 9 0v3' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Crect x='8.500' y='14' width='15' height='10.500' rx='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">더리크</a>
+    <div class="tools">
+      <button type="button" id="theme" aria-label="다크 모드" title="다크 모드">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
+      </button>
+      <div class="share-box">
+        <button type="button" id="share" aria-expanded="false" aria-controls="share-menu">공유하기</button>
+        <div id="share-menu" hidden>
+          <button type="button" id="share-link"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3.100-3.100a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.100 3.100a4 4 0 0 0 5.700 5.700l1.100-1.100"/></svg></span>링크 복사</button>
+          <button type="button" id="share-kakao"><span class="ic kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500c-4.700 0-8.500 2.900-8.500 6.600 0 2.300 1.500 4.400 3.900 5.600l-.8 3c-.1.300.2.500.5.300l3.600-2.400c.4.100.9.100 1.300.100 4.700 0 8.500-3 8.500-6.600S16.700 4.500 12 4.500z"/></svg></span>카카오톡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">개인정보 유출 현황</h1>
+    <p class="lead">사용하거나 가입했던 서비스를 골라주세요. 탈퇴했어도 유출됐을 수 있어요.</p>
+    <input type="search" id="find" placeholder="서비스 이름 검색" aria-label="서비스 이름 검색" autocomplete="off">
+    <div id="none" role="status" hidden>
+      <p><strong id="none-word"></strong> 관련 내용은 아직 없어요.</p>
+      <p class="hint">유출이 없었다는 뜻은 아니에요. 회사 홈페이지 공지를 확인해보세요.</p>
+    </div>
+    <div id="browse">
+      <div class="browse-head">
+        <div id="groups" class="seg" role="radiogroup" aria-label="분류"></div>
+        <div class="picked"><button type="button" id="clear" hidden></button><button type="button" id="pick-all">전체 선택</button></div>
+      </div>
+      <div id="picker"></div>
+    </div>
+    <p class="hint">고른 내용은 이 브라우저에만 저장돼요. 공유해도 다른 사람에게 보이지 않아요.</p>
+  </section>
+
+  <section class="paper" id="paper" aria-labelledby="count" hidden>
+    <h2 id="count" aria-live="polite"></h2>
+    <div id="sheet"></div>
+    <p class="hint" id="sheet-note" hidden>회원이라고 모두 유출된 건 아니에요. 정확한 내용은 회사 안내에서 확인하세요.</p>
+    <div id="official" hidden>
+      <h3>회사 공식 안내</h3>
+      <ul id="official-list"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="todo-h" class="todo" id="todo-box" hidden>
+    <h2 id="todo-h">지금 해야 할 일</h2>
+    <p id="todo-empty" class="empty" hidden>지금은 할 일이 없어요.</p>
+    <ol id="todo" class="card"></ol>
+    <div id="scam" hidden>
+      <h3>이런 연락은 조심하세요</h3>
+      <ul id="scam-list"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="risk-h" class="risk" id="risk-box" hidden>
+    <h2 id="risk-h">함께 유출되면 위험해요</h2>
+    <ul id="risk" class="card"></ul>
+    <p id="risk-note" class="hint foot">일부 회원만 유출됐거나 암호화된 정보도 포함했어요.</p>
+  </section>
+
+  <section aria-labelledby="log-h" class="log">
+    <div class="log-head">
+      <h2 id="log-h">유출 사고 <span id="log-n"></span></h2>
+      <div id="year" class="seg" role="radiogroup" aria-label="연도"></div>
+    </div>
+    <p class="hint">최종 업데이트 <time id="checked"></time></p>
+    <p class="hint">2025~2026년에 알려진 사고 중 1만 명 이상 유출됐거나, 주민등록번호와 계좌번호처럼 민감한 정보가 유출된 사고를 주로 모았어요. 여기 없는 사고도 많아요.</p>
+    <div class="filters">
+      <div id="status" role="group" aria-label="확인 상태"></div>
+      <label class="mine">내가 고른 서비스만 보기 <input type="checkbox" role="switch" id="mine"></label>
+    </div>
+    <p id="status-desc" class="hint" role="status"></p>
+    <div id="log"></div>
+  </section>
+
+  <section aria-labelledby="read-h" class="read">
+    <div>
+      <h2>피해를 입었다면</h2>
+      <ul class="card">
+        <li>돈이 빠져나갔다면 <a href="tel:112">112</a>나 은행에 전화해 지급정지를 요청하세요.</li>
+        <li>해킹이나 유출 상담은 <a href="tel:118">118</a>에서 받을 수 있어요.</li>
+        <li>배상을 받고 싶다면 <a href="https://www.kopico.go.kr/" target="_blank" rel="noopener noreferrer">개인정보 분쟁조정위원회</a>에 신청하세요.</li>
+        <li>내 비밀번호가 유출됐는지 <a href="https://kidc.eprivacy.go.kr/" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기</a>에서 확인해보세요.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 id="read-h">알아두세요</h2>
+      <dl id="legend" class="card"></dl>
+      <p class="hint foot">명, 건, 계정은 세는 기준이 달라서 숫자를 그대로 비교하기 어려워요.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot-in">
+    <p class="foot-name">더리크</p>
+    <p>언론 보도와 기업 공지를 모아 정리한 비공식 사이트예요. 잘못된 내용이 있을 수 있으니 공식 안내를 함께 확인하세요.</p>
+    <p>로고와 상표의 권리는 각 회사에 있어요.</p>
+    <div class="foot-end">
+      <p id="maker"></p>
+      <ul id="site">
+        <li hidden><a id="site-github" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></svg></a></li>
+        <li hidden><a id="site-mail" aria-label="메일 보내기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<a href="#paper" id="jump"></a>
+<p id="toast" role="status"></p>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
