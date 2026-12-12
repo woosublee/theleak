@@ -299,4 +299,9 @@
     for (const label of seg.children) watch.observe(label);
     document.fonts.ready.then(() => requestAnimationFrame(() => { slide(seg); requestAnimationFrame(() => seg.classList.add("ready")); }));
   }
+
+  // 방문자 수를 센다. 누른 요소의 id와 클래스가 함께 전송되므로 서비스 이름을 id나 클래스에 넣지 않는다. 파일로 열면 세지 않는다.
+  if (SITE.analytics && location.protocol === "https:") {
+    document.head.append(el("script", { type: "module", src: "https://static.cloudflareinsights.com/beacon.min.js", "data-cf-beacon": JSON.stringify({ token: SITE.analytics, spa: false }) }));
+  }
 })();
