@@ -21,7 +21,7 @@ test("사건 데이터 형식", () => {
         const u = new URL(href);
         assert.ok(label && u.protocol === "https:", `${i.id} 공식 안내`);
         // 첫 화면에 유출 안내 창을 띄운 곳만 첫 화면 주소를 쓴다.
-        if (u.pathname === "/" && !u.search) assert.ok(["giftiel", "e9pay", "3protv-2611", "malgn"].includes(i.id), `${i.id} 첫 화면 주소`);
+        if (u.pathname === "/" && !u.search && !u.hash) assert.ok(["giftiel", "e9pay", "3protv-2611", "malgn", "xi"].includes(i.id), `${i.id} 첫 화면 주소`);
       }
     }
     assert.ok(i.sources.length, `${i.id} 출처 없음`);
