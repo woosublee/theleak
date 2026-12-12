@@ -26,6 +26,12 @@ test("사건 데이터 형식", () => {
     }
     if (i.ask) for (const a of i.ask) assert.match(a, /^(0\d{1,2}-\d{3,4}-\d{4}|1\d{3}-\d{4}|080-\d{3,4}-\d{4}|1\d{2}|[\w.+-]+@[\w.-]+\.\w+|https:\/\/\S+)$/, `${i.id} 문의 ${a}`);
     if (/물어보/.test(i.check)) assert.ok(i.ask, `${i.id} 물어보라고 했으면 문의처(ask)를 적어주세요`);
+    if (i.base) {
+      assert.match(i.base.on, /^20\d\d-\d\d-\d\d$/, `${i.id} base.on`);
+      assert.equal(new URL(i.base.from).protocol, "https:", `${i.id} base.from`);
+      const flat = Object.entries(i.items).map(([k, v]) => `${k}:${v}`).sort().join(" ");
+      assert.equal(i.base.items.split(" ").sort().join(" "), flat, `${i.id}: 확정한 유출 항목과 달라요. 원문을 다시 읽고 base까지 고쳐주세요`);
+    }
     assert.ok(i.sources.length, `${i.id} 출처 없음`);
     for (const [, u] of i.sources) assert.equal(new URL(u).protocol, "https:");
   }
