@@ -9,7 +9,7 @@
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
-  const SITE = { maker: "woosublee", github: "https://github.com/woosublee/theleak", mail: "", kakao: "" };
+  const SITE = { maker: "woosublee", github: "https://github.com/woosublee/theleak", mail: "", kakao: "3ac7633b77123fbfa546e304760dd55f" };
 
   const ITEMS = {
     name: "이름", phone: "휴대전화번호", email: "이메일", addr: "주소", door: "공동현관 비밀번호",
