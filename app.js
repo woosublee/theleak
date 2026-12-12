@@ -127,7 +127,7 @@
   async function shareKakao() {
     if (window.Kakao?.isInitialized()) {
       const link = { mobileWebUrl: shareUrl(), webUrl: shareUrl() };
-      return window.Kakao.Share.sendDefault({ objectType: "text", text: shareText, link, buttonTitle: "확인하기" });
+      return window.Kakao.Share.sendDefault({ objectType: "feed", content: { title: "내 개인정보도 유출됐을까요?", description: shareText, imageUrl: `${shareUrl()}og.png`, imageWidth: 1200, imageHeight: 630, link }, buttonTitle: "내 정보 확인하기" });
     }
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try { return await navigator.share({ title: document.title, text: shareText, url: shareUrl() }); }
@@ -269,6 +269,10 @@
     if (href) { $(id).href = href; $(id).parentElement.hidden = false; }
   }
   $("find").addEventListener("input", search);
+  $("go").addEventListener("click", () => {
+    $("title").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (matchMedia("(pointer: fine)").matches) $("find").focus({ preventScroll: true });
+  });
   $("share").addEventListener("click", () => toggleShare($("share-menu").hidden));
   $("share-link").addEventListener("click", () => pickShare(() => copyLink("링크를 복사했어요.")));
   $("share-kakao").addEventListener("click", () => pickShare(shareKakao));

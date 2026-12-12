@@ -91,3 +91,7 @@ sips -s format png -z 96 96 받은파일 --out icons/myshop.png
 2. `SITE.kakao`에 JavaScript 키를 적는다. 이 키는 공개돼도 되는 값이고, 등록한 도메인에서만 동작한다.
 
 키가 없으면 카카오톡 버튼이 PC에서는 링크를 복사하고, 휴대전화에서는 공유 창을 연다.
+
+## 공유할 때 보이는 이미지
+
+`og.png`(1200x630)이고 태그는 `index.html`의 `og:`로 시작하는 줄에 있다. 사이트 주소가 바뀌면 이 줄과 `canonical` 주소를 같이 바꾼다. 메신저는 예전 이미지를 저장해두므로 이미지를 바꾸면 Kakao Developers의 "도구 > 캐시 초기화"에서 비운다.

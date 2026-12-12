@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://t1.kakaocdn.net; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action https://sharer.kakao.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://t1.kakaocdn.net; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action https://*.kakao.com">
 <meta name="referrer" content="no-referrer">
 <title>더리크 | 개인정보 유출 현황</title>
 <meta name="description" content="사용하거나 가입했던 서비스에서 어떤 개인정보가 유출됐는지 확인해보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="더리크">
-<meta property="og:title" content="더리크 | 개인정보 유출 현황">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://woosublee.github.io/theleak/">
+<meta property="og:title" content="내 개인정보도 유출됐을까요?">
 <meta property="og:description" content="사용하거나 가입했던 서비스에서 어떤 개인정보가 유출됐는지 확인해보세요.">
+<meta property="og:image" content="https://woosublee.github.io/theleak/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="더리크. 내 개인정보도 유출됐을까요?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://woosublee.github.io/theleak/">
+<link rel="apple-touch-icon" href="touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.5' fill='%233182f6'/%3E%3Cpath d='M11.500 14.500v-3a4.500 4.500 0 0 1 9 0v3' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Crect x='8.500' y='14' width='15' height='10.500' rx='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <script src="theme.js"></script>
@@ -27,12 +36,13 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
       </button>
       <div class="share-box">
-        <button type="button" id="share" aria-expanded="false" aria-controls="share-menu">공유하기</button>
+        <button type="button" id="share" aria-label="공유하기" title="공유하기" aria-expanded="false" aria-controls="share-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.500V3.500M8 7l4-3.500L16 7M7.500 10.500H6a1.500 1.500 0 0 0-1.500 1.500v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500"/></svg></button>
         <div id="share-menu" hidden>
           <button type="button" id="share-link"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3.100-3.100a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.100 3.100a4 4 0 0 0 5.700 5.700l1.100-1.100"/></svg></span>링크 복사</button>
           <button type="button" id="share-kakao"><span class="ic kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500c-4.700 0-8.500 2.900-8.500 6.600 0 2.300 1.500 4.400 3.900 5.600l-.8 3c-.1.300.2.500.5.300l3.600-2.400c.4.100.9.100 1.300.100 4.700 0 8.500-3 8.500-6.600S16.700 4.500 12 4.500z"/></svg></span>카카오톡</button>
         </div>
       </div>
+      <button type="button" id="go">내 정보 확인하기</button>
     </div>
   </div>
 </div>
