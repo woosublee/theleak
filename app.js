@@ -238,7 +238,7 @@
           ...(i.notice ? [el("dt", {}, "공식 안내"), el("dd", {}, ...i.notice.flatMap((n, k) => [k ? " " : "", ext(...official(i, n))]))] : []),
           ...(i.ask ? [el("dt", {}, "문의"), el("dd", {}, ...i.ask.flatMap((a, k) => [k ? " " : "", ask(a)]))] : []),
           ...(i.progress ? field("이후 상황", i.progress) : []),
-          el("dt", {}, "기사"), el("dd", {}, ...i.sources.flatMap(([n, u], k) => [k ? " " : "", ext(n, u)])))));
+          el("dt", {}, "출처"), el("dd", {}, ...i.sources.flatMap(([n, u], k) => [k ? " " : "", ext(n, u)])))));
     $("log").replaceChildren(...(list.length ? [el("div", { class: "card" }, ...list.map(row))] : []));
     $("log-n").textContent = list.length;
     if (!list.length) $("log").append(el("p", { class: "card empty" }, onlyMine && !picked.size ? "아직 선택한 서비스가 없어요." : "해당하는 사고가 없어요."));
