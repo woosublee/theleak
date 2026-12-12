@@ -285,7 +285,7 @@
     $("status").append(el("button", { type: "button", "data-status": k, onclick: () => { status = status === k ? "" : k; renderLog(); } }, `${s.label} `, el("b")));
   }
   for (const [k, s] of Object.entries(STATUS)) {
-    $("legend").append(el("dt", {}, s.label), el("dd", {}, s.desc));
+    $("legend").lastElementChild.before(el("li", {}, el("p", {}, el("strong", {}, s.label), s.desc)));
   }
   $("pick-all").addEventListener("click", () => { for (const i of inGroup()) picked.add(i.id); save("leak.picked", picked); render(); });
   $("clear").addEventListener("click", () => { picked.clear(); save("leak.picked", picked); render(); });
