@@ -130,7 +130,7 @@
   async function shareKakao() {
     if (window.Kakao?.isInitialized()) {
       const link = { mobileWebUrl: shareUrl(), webUrl: shareUrl() };
-      return window.Kakao.Share.sendDefault({ objectType: "feed", content: { title: "내 개인정보도 유출됐을까요?", description: shareText, imageUrl: `${shareUrl()}og.png`, imageWidth: 1200, imageHeight: 630, link }, buttonTitle: "확인해보기" });
+      return window.Kakao.Share.sendDefault({ objectType: "feed", content: { title: "내 개인정보도 유출됐을까요?", description: shareText, imageUrl: `${shareUrl()}og-square.png`, imageWidth: 800, imageHeight: 800, link }, buttonTitle: "확인해보기" });
     }
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try { return await navigator.share({ title: document.title, text: shareText, url: shareUrl() }); }
