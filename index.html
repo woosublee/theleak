@@ -29,7 +29,7 @@
 <body id="top">
 <div class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="#top">더리크</a>
+    <a class="brand" href="./" id="home" aria-label="더리크, 처음부터 다시 보기">더리크</a>
     <div class="tools">
       <button type="button" id="theme" aria-label="다크 모드" title="다크 모드">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg>
@@ -61,7 +61,6 @@
       </div>
       <div id="picker"></div>
     </div>
-    <p class="hint">고른 내용은 이 브라우저에만 저장돼요. 공유해도 다른 사람에게 보이지 않아요.</p>
   </section>
 
   <section class="paper" id="paper" aria-labelledby="count" hidden>
@@ -95,11 +94,10 @@
       <h2 id="log-h">유출 사고 <span id="log-n"></span></h2>
       <div id="year" class="seg" role="radiogroup" aria-label="연도"></div>
     </div>
-    <p class="hint">최종 업데이트 <time id="checked"></time></p>
-    <p class="hint">2025~2026년에 알려진 사고 중 1만 명 이상 유출됐거나, 주민등록번호와 계좌번호처럼 민감한 정보가 유출된 사고를 주로 모았어요. 여기 없는 사고도 많아요.</p>
+    <p class="hint"><time id="checked"></time> 업데이트</p>
     <div class="filters">
       <div id="status" role="group" aria-label="확인 상태"></div>
-      <label class="mine">내가 고른 서비스만 보기 <input type="checkbox" role="switch" id="mine"></label>
+      <label class="mine">내가 선택한 서비스만 보기 <input type="checkbox" role="switch" id="mine"></label>
     </div>
     <p id="status-desc" class="hint" role="status"></p>
     <div id="log"></div>
@@ -107,18 +105,20 @@
 
   <section aria-labelledby="read-h" class="read">
     <div>
-      <h2>피해를 입었다면</h2>
+      <h2>신고와 상담</h2>
       <ul class="card">
-        <li><p><strong>돈이 빠져나갔다면</strong>112나 은행에 전화해 지급정지를 요청하세요.</p><a class="link" href="tel:112">112</a></li>
-        <li><p><strong>상담이 필요하다면</strong>해킹과 개인정보 유출을 상담해줘요.</p><a class="link" href="tel:118">118</a></li>
-        <li><p><strong>배상을 받고 싶다면</strong>개인정보 분쟁조정위원회에 신청하세요.</p><a class="link" href="https://www.kopico.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="개인정보 분쟁조정위원회에 신청하기">신청하기</a></li>
-        <li><p><strong>비밀번호가 걱정된다면</strong>털린 내 정보 찾기에서 확인해보세요.</p><a class="link" href="https://kidc.eprivacy.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="털린 내 정보 찾기에서 확인하기">확인하기</a></li>
+        <li><p><strong>금전 피해 신고</strong>112나 은행에 전화해 지급정지를 요청하세요.</p><a class="link" href="tel:112">112</a></li>
+        <li><p><strong>개인정보 유출 상담</strong>한국인터넷진흥원에서 해킹과 유출 피해를 상담해줘요.</p><a class="link" href="tel:118">118</a></li>
+        <li><p><strong>손해배상 신청</strong>개인정보 분쟁조정위원회에 신청하세요.</p><a class="link" href="https://www.kopico.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="개인정보 분쟁조정위원회에 신청하기">신청하기</a></li>
+        <li><p><strong>아이디와 비밀번호 유출 확인</strong>털린 내 정보 찾기에서 확인해보세요.</p><a class="link" href="https://kidc.eprivacy.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="털린 내 정보 찾기에서 확인하기">확인하기</a></li>
       </ul>
     </div>
     <div>
-      <h2 id="read-h">알아두세요</h2>
+      <h2 id="read-h">사고 정리 기준</h2>
       <ul id="legend" class="card">
+        <li><div><p><strong>확인 상태</strong></p><dl id="states"></dl></div></li>
         <li><p><strong>유출 규모</strong>한 사람의 정보가 여러 건일 수 있어서, 13만 건이 꼭 13만 명은 아니에요.</p></li>
+        <li><p><strong>포함한 사고</strong>2025~2026년에 알려진 사고 중 1만 명 이상 유출됐거나, 주민등록번호와 계좌번호처럼 민감한 정보가 유출된 사고를 주로 모았어요. 기업 공지, 정부 발표, 언론 보도로 확인한 내용만 올려요.</p></li>
       </ul>
     </div>
   </section>
@@ -140,6 +140,14 @@
     </div>
   </div>
 </footer>
+<button type="button" id="up" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></button>
+<dialog id="restart" aria-labelledby="restart-title" aria-describedby="restart-desc">
+  <form method="dialog">
+    <h2 id="restart-title">처음부터 다시 볼까요?</h2>
+    <p id="restart-desc">새로고침하면 체크한 내용이 모두 사라져요.</p>
+    <div><button value="no" autofocus>취소</button><button value="yes" class="go">확인</button></div>
+  </form>
+</dialog>
 <a href="#paper" id="jump"></a>
 <p id="toast" role="status"></p>
 <script src="data.js"></script>

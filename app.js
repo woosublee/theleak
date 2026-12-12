@@ -236,12 +236,15 @@
           el("dd", {}, ...RANK.filter((k) => i.items[k]).flatMap((k, x) => [x ? ", " : "", el("span", { class: "keep" }, ITEMS[k] + (LEVEL[i.items[k]] ? ` (${LEVEL[i.items[k]]})` : ""))]), Object.keys(i.items).length ? "" : "아직 없어요"),
           ...field("확인 방법", i.check),
           ...(i.notice ? [el("dt", {}, "공식 안내"), el("dd", {}, ...i.notice.flatMap((n, k) => [k ? " " : "", ext(...official(i, n))]))] : []),
+          ...(i.ask ? [el("dt", {}, "문의"), el("dd", {}, ...i.ask.flatMap((a, k) => [k ? " " : "", ask(a)]))] : []),
           ...(i.progress ? field("이후 상황", i.progress) : []),
           el("dt", {}, "기사"), el("dd", {}, ...i.sources.flatMap(([n, u], k) => [k ? " " : "", ext(n, u)])))));
     $("log").replaceChildren(...(list.length ? [el("div", { class: "card" }, ...list.map(row))] : []));
     $("log-n").textContent = list.length;
-    if (!list.length) $("log").append(el("p", { class: "card empty" }, onlyMine && !picked.size ? "아직 고른 서비스가 없어요." : "해당하는 사고가 없어요."));
+    if (!list.length) $("log").append(el("p", { class: "card empty" }, onlyMine && !picked.size ? "아직 선택한 서비스가 없어요." : "해당하는 사고가 없어요."));
   }
+  // 전화번호는 누르면 걸리고, 이메일은 메일 앱으로, 주소는 홈페이지로 간다.
+  const ask = (a) => a.startsWith("https:") ? ext("홈페이지", a) : el("a", { href: a.includes("@") ? `mailto:${a}` : `tel:${a.replace(/-/g, "")}`, class: "link" }, a);
   const field = (t, d) => [el("dt", {}, t), el("dd", {}, d)];
 
   function render() {
@@ -252,9 +255,7 @@
   }
 
   // 좁은 화면에서는 목록이 길어 결과가 안 보인다. 결과가 화면 아래에 있을 때만 바로 가는 버튼을 띄운다.
-  let paperBelow = false;
-  const showJump = () => { $("jump").classList.toggle("on", picked.size > 0 && paperBelow); };
-  new IntersectionObserver(([e]) => { paperBelow = !e.isIntersecting && e.boundingClientRect.top > 0; showJump(); }).observe($("paper"));
+  const showJump = () => { const p = $("paper"); $("jump").classList.toggle("on", !p.hidden && p.getBoundingClientRect().top > innerHeight); };
 
   // 분류 선택기의 흰 판을 고른 칸으로 옮긴다.
   function slide(seg) {
@@ -285,9 +286,32 @@
     $("status").append(el("button", { type: "button", "data-status": k, onclick: () => { status = status === k ? "" : k; renderLog(); } }, `${s.label} `, el("b")));
   }
   for (const [k, s] of Object.entries(STATUS)) {
-    $("legend").lastElementChild.before(el("li", {}, el("p", {}, el("strong", {}, s.label), s.desc)));
+    $("states").append(el("dt", { class: `status ${k}` }, s.label), el("dd", {}, s.desc));
   }
   $("pick-all").addEventListener("click", () => { for (const i of inGroup()) picked.add(i.id); save("leak.picked", picked); render(); });
+  // 한 화면 넘게 내려갔을 때만 맨 위로 버튼을 보여준다.
+  const showUp = () => $("up").classList.toggle("on", scrollY > innerHeight);
+  const onScroll = () => { showUp(); showJump(); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+  $("up").addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    $("home").focus({ preventScroll: true });
+  });
+
+  // 이름을 누르면 처음 상태로 새로고침한다. 체크한 내용이 있으면 먼저 물어본다.
+  $("home").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (picked.size || done.size) $("restart").showModal(); else restart();
+  });
+  const restart = () => {
+    for (const k of ["leak.picked", "leak.done"]) try { localStorage.removeItem(k); } catch {}
+    history.replaceState(null, "", location.pathname + location.search);
+    scrollTo({ top: 0, behavior: "instant" });
+    location.reload();
+  };
+  $("restart").addEventListener("close", () => { if ($("restart").returnValue === "yes") restart(); $("restart").returnValue = ""; });
+  $("restart").addEventListener("click", (e) => { if (e.target === $("restart")) $("restart").close("no"); });
   $("clear").addEventListener("click", () => { picked.clear(); save("leak.picked", picked); render(); });
   $("mine").addEventListener("change", (e) => { onlyMine = e.target.checked; renderLog(); });
   render();
