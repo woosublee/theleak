@@ -211,6 +211,7 @@ details[open]::details-content { height: auto; opacity: 1; }
 .status { padding: .0625rem .4rem; border-radius: .3125rem; background: var(--fill); font-size: .75rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 details[open] .status:not(.confirmed) { background: var(--card); }
 .status.confirmed { background: var(--weak); color: var(--link); }
+.status.unclear, details[open] .status.unclear { background: none; box-shadow: inset 0 0 0 1px var(--ring); }
 .body { padding: .35rem .75rem 1.25rem; font-size: .9375rem; }
 .body .link { background: var(--card); }
 .body dd:has(> .link) { display: flex; flex-wrap: wrap; gap: .4rem; }
