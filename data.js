@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 기업 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-13T05:16";
+  const CHECKED = "2026-12-13T12:50";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -309,9 +309,9 @@
     { id: "pulmuone", name: "샵풀무원", alias: ["풀무원"], group: "쇼핑", date: "2026-12-12", dateKind: "공개", count: "약 57만 명", status: "company",
       items: { id: "some", pw: "enc", name: "some", phone: "some", email: "some", birth: "some", addr: "some", door: "some" },
       base: { on: "2026-12-13", from: "https://shop.pulmuone.co.kr/customer/notices/view?notice=397", items: "id:some pw:enc name:some phone:some email:some birth:some addr:some door:some" },
-      summary: "12월 9일에 누군가 시스템에 몰래 들어와 고객 정보를 봤어요. 휴면 회원 39만 3천 명도 포함돼요. 공동현관 비밀번호는 약 5,800건으로 보도됐어요.",
-      check: "이메일과 문자로 알려주고 있어요. 유출된 정보는 사람마다 달라요.",
-      notice: [["공지", "https://shop.pulmuone.co.kr/customer/notices/view?notice=397"]],
+      summary: "12월 9일에 누군가 시스템에 몰래 들어와 고객 정보를 봤어요. 휴면 회원 39만 3천 명과 선물하기로 선물을 받은 1만 4천 명도 포함돼요. 공동현관 비밀번호는 약 5,800건으로 보도됐어요.",
+      check: "조회 페이지에서 휴대전화로 본인 인증을 하면 내 유출 항목을 볼 수 있어요. 이메일과 문자로도 알려주고 있어요. 선물 배송지에 공동현관 비밀번호를 적었다면 바꾸세요.",
+      notice: [["조회", "https://shop.pulmuone.co.kr/user/privacyLeak"], ["공지", "https://shop.pulmuone.co.kr/customer/notices/view?notice=397"]],
       ask: ["02-6411-8310", "pmocs_02@pulmuone.com"],
       sources: [["쿠키뉴스", "https://www.kukinews.com/article/view/kuk202612120023"], ["아주경제", "https://ajunews.com/view/20261212152047960"], ["뉴데일리", "https://biz.newdaily.co.kr/site/data/html/2026/12/12/2026121250059.html"]] },
     { id: "cu", name: "CU 고객센터", group: "쇼핑", date: "2026-12-11", dateKind: "공개", count: "497건", status: "company",
@@ -649,9 +649,9 @@
       items: { name: "some", phone: "some", email: "some", addr: "some", birth: "some", rrn: "some", idno: "some", account: "some", card: "some", pw: "enc", id: "some", orders: "some" },
       summary: "고객의 소리에 올린 첨부파일이 유출됐어요. 주민등록번호와 여권번호, 거래내역과 잔고도 포함돼요. 계좌 비밀번호는 아주 일부만 해당되고 암호화된 채로 유출됐다고 해요.",
       check: "유출된 분들에게 따로 알렸어요. 홈페이지의 개인정보 유출 조회에서도 볼 수 있어요.",
-      progress: "유출된 고객에게 3만 원을 주고, 금융 피해는 전액 보상한다고 했어요. 경찰이 수사에 앞서 사실관계를 확인하고 있어요.",
+      progress: "유출된 고객에게 3만 원을 주고, 금융 피해는 전액 보상한다고 했어요. 계좌 비밀번호가 유출된 고객에게는 모두 연락해서 비밀번호를 바꾸게 했다고 해요. 경찰이 수사에 앞서 사실관계를 확인하고 있어요.",
       ask: ["https://www.samsungpop.com/"],
-      sources: [["디지털데일리", "https://www.ddaily.co.kr/page/view/2026120415402063245"], ["뉴스1", "https://www.news1.kr/finance/general-stock/6376889"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261208174044"], ["아시아경제", "https://view.asiae.co.kr/article/2026120817444218581"], ["한국경제", "https://www.hankyung.com/article/202612087076i"]] },
+      sources: [["디지털데일리", "https://www.ddaily.co.kr/page/view/2026120415402063245"], ["뉴스1", "https://www.news1.kr/finance/general-stock/6376889"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261208174044"], ["아시아경제", "https://view.asiae.co.kr/article/2026120817444218581"], ["한국경제", "https://www.hankyung.com/article/202612087076i"], ["전자신문", "https://www.etnews.com/20261213000001"]] },
     { id: "sema", name: "과학기술인공제회", alias: ["SEMA"], group: "금융", date: "2026-11-26", dateKind: "공개", count: "약 21만 건", status: "company",
       items: { name: "all", birth: "all", id: "all", phone: "all", email: "all", addr: "all", school: "all", rrn: "enc", pw: "enc" },
       base: { on: "2026-12-13", from: "https://www.sema.or.kr/sema/bbs/B0000022/view.do?nttId=150080&menuNo=200017&optn1=S", items: "name:all birth:all id:all phone:all email:all addr:all school:all rrn:enc pw:enc" },
@@ -1123,9 +1123,18 @@
       progress: "중소벤처기업부가 모두의 창업 공급기업 선정을 취소하고, 1년 동안 사업에 참여하지 못하게 했어요.",
       ask: ["02-6925-0227", "contact@amicuslex.net"],
       sources: [["연합뉴스", "https://www.koreancenter.or.kr/news/articleView.html?idxno=1449194"], ["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=147261"], ["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=209514"], ["중소벤처기업부", "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790122"]] },
+    { id: "ownglyph", name: "온글잎", alias: ["보이저엑스", "Ownglyph", "손글씨 글꼴"], group: "그 외", date: "2026-12-10", dateKind: "공개", count: "규모 미공개", status: "company",
+      items: { name: "some", email: "some", phone: "some", birth: "some" },
+      base: { on: "2026-12-13", from: "https://ownglyph.com/notice/privacy-incident", items: "name:some email:some phone:some birth:some" },
+      summary: "10월 31일부터 11월 29일 사이에 누군가 글꼴 파일을 여러 번 내려받으면서 개인정보도 유출됐어요. 2023년 갤럭시 S23 출시 행사나 와디즈 펀딩으로 글꼴을 만든 분도 포함돼요. 현금영수증을 받으려고 적은 휴대전화번호나 사업자등록번호도 유출됐어요.",
+      check: "유출된 분들에게 이메일과 문자로 유출 항목을 알렸어요. 못 받았다면 아래 문의처에서 확인할 수 있어요.",
+      notice: [["공지", "https://ownglyph.com/notice/privacy-incident"]],
+      ask: ["02-2161-5189", "privacy@voyagerx.com"],
+      sources: [["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=210211"], ["내외경제TV", "https://www.nbntv.co.kr/news/articleView.html?idxno=4028818"]] },
     { id: "amanda", name: "아만다", alias: ["링크허브", "소개팅"], group: "그 외", date: "2026-12-01", dateKind: "공개", count: "규모 미공개", status: "company",
       items: { phone: "some", email: "some", birth: "some", pw: "enc", profile: "some", school: "some" },
-      summary: "소개팅 앱의 관리자 기능이 뚫렸어요. 사진, 본인인증 셀카, 채팅, 익명 게시글을 쓴 사람의 정보도 포함돼요. 탈퇴한 회원과 회원 주소록에 있던 지인의 번호도 유출됐어요.",
+      base: { on: "2026-12-13", from: "https://amanda.co.kr/notice/breach-20261201.html", items: "phone:some email:some birth:some pw:enc profile:some school:some" },
+      summary: "소개팅 앱의 관리자 기능이 뚫렸어요. 사진, 본인인증 셀카, 채팅, 익명 게시글을 쓴 사람의 정보도 포함돼요. 탈퇴한 회원의 정보도 유출됐어요. 가입한 적이 없어도 회원 주소록에 있었다면 번호와 이름이 유출됐을 수 있어요.",
       check: "회원마다 유출된 항목을 확인해서 따로 알려주고 있어요. 사진이나 대화로 협박을 받으면 돈을 보내지 말고 112에 신고하세요.",
       notice: [["공지", "https://amanda.co.kr/notice/breach-20261201.html"]],
       ask: ["support@amanda.co.kr"],
