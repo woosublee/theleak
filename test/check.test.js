@@ -21,7 +21,7 @@ test("사건 데이터 형식", () => {
         const u = new URL(href);
         assert.ok(label && u.protocol === "https:", `${i.id} 공식 안내`);
         // 첫 화면에 유출 안내 창을 띄운 곳과 유출 조회 전용 사이트만 첫 화면 주소를 쓴다.
-        if (u.pathname === "/" && !u.search && !u.hash) assert.ok(["giftiel", "e9pay", "3protv-2611", "malgn", "vclass", "postech", "xi", "gangnamunni", "iscu", "inje"].includes(i.id), `${i.id} 첫 화면 주소`);
+        if (u.pathname === "/" && !u.search && !u.hash) assert.ok(["giftiel", "e9pay", "3protv-2611", "malgn", "vclass", "postech", "sogang", "xi", "gangnamunni", "iscu", "inje"].includes(i.id), `${i.id} 첫 화면 주소`);
       }
     }
     if (i.ask) for (const a of i.ask) assert.match(a, /^(0\d{1,2}-\d{3,4}-\d{4}|1\d{3}-\d{4}|080-\d{3,4}-\d{4}|1\d{2}|[\w.+-]+@[\w.-]+\.\w+|https:\/\/\S+)$/, `${i.id} 문의 ${a}`);
