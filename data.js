@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 기업 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-15T06:57";
+  const CHECKED = "2026-12-15T21:55";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -36,6 +36,14 @@
   };
 
   const INCIDENTS = [
+    { id: "poom", name: "품(POOM)", alias: ["아트박스", "ARTBOX", "poom"], group: "쇼핑", date: "2026-12-11", dateKind: "공개", count: "약 4만 6천 명", status: "company",
+      items: { name: "all", id: "all", phone: "all", email: "all", pw: "enc" },
+      base: { on: "2026-12-15", from: "https://www.poom.co.kr/counsel/initCstNotiMgmt.action?noti_no=202612008869", items: "name:all id:all phone:all email:all pw:enc" },
+      summary: "아트박스가 운영하는 온라인 쇼핑몰이에요. 12월 9일 새벽에 누군가 웹 방화벽을 우회해 회원 정보에 접근했어요.",
+      check: "공지에서 '개인정보 유출 확인'을 누르면 내 정보가 유출됐는지 볼 수 있어요.",
+      ask: ["1577-9081", "customer@poom.co.kr", "https://www.poom.co.kr"],
+      notice: [["공지", "https://www.poom.co.kr/counsel/initCstNotiMgmt.action?noti_no=202612008869"]],
+      sources: [["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=210262"]] },
     { id: "keta", name: "전자여행허가 K-ETA", alias: ["법무부", "케이이타", "전자여행허가제", "비자포털", "하이코리아"], group: "통신과 공공", date: "2026-12-14", dateKind: "공개", count: "약 1만 2천 명", status: "unclear",
       items: {},
       summary: "비자 없이 한국에 오는 외국인이 여행 허가를 신청하는 곳이에요. 12월 13일에 홈페이지가 뚫려 신청 정보가 유출됐어요. 어떤 항목인지는 아직 공개되지 않았어요. 비자포털과 하이코리아도 같은 공격을 받아 유출됐는지 확인하고 있어요.",
