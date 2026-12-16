@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 기업 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-17T00:48";
+  const CHECKED = "2026-12-17T07:59";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -59,6 +59,11 @@
       notice: [["공지", "https://moj.go.kr/bbs/moj/183/613244/artclView.do"]],
       ask: ["https://www.k-eta.go.kr/"],
       sources: [["연합뉴스", "https://www.yna.co.kr/view/AKR20261214170600004"], ["동아일보", "https://www.donga.com/news/Society/article/all/20261215/135200020/2"]] },
+    { id: "segye", name: "세계일보 입사지원자", alias: ["세계일보", "채용"], group: "그 외", date: "2026-12-04", dateKind: "공개", count: "규모 미공개", status: "company",
+      items: { name: "all", birth: "all", phone: "all", email: "all", addr: "all", profile: "all", school: "all", ci: "all" },
+      summary: "2016년 9월부터 세계일보에 입사지원서를 쓰거나 임시저장한 모든 사람의 정보예요. 11월 21일에 회사 홈페이지가 뚫렸고, 12월 2일 새벽에 지원자 정보를 통째로 가져갔어요. 증명사진, 학력과 성적, 경력, 자기소개서, 병역 사항, 장애와 보훈 여부, 전형 결과도 유출됐어요. 주민등록번호, 비밀번호, 계좌번호는 받지 않아서 유출되지 않았다고 해요.",
+      check: "지원자들에게 이메일로 알렸어요. 그 기간에 세계일보에 지원했다면 받은 메일을 확인해보세요.",
+      sources: [["TV조선", "https://news.tvchosun.com/site/data/html_dir/2026/12/04/2026120490254.html"], ["쿠키뉴스", "https://www.kukinews.com/article/view/kuk202612040193"], ["미디어오늘", "https://www.mediatoday.co.kr/news/articleView.html?idxno=338961"]] },
     { id: "hanmi", name: "한미약품", alias: ["한미약품그룹", "한미"], group: "그 외", date: "2026-12-14", dateKind: "공개", count: "규모 조사 중", status: "company",
       items: { name: "some", phone: "some", email: "some", birth: "some", addr: "some", account: "some", rrn: "some", health: "some", school: "some" },
       base: { on: "2026-12-15", from: "https://hanmiscience.co.kr/apologize/pharm.html", items: "name:some phone:some email:some birth:some addr:some account:some rrn:some health:some school:some" },
@@ -809,10 +814,10 @@
       items: { card: "some", rrn: "some", ci: "some" },
       summary: "28만 명은 카드번호, 유효기간, CVC까지 유출됐어요. 주민등록번호는 45만 명 정도예요. 연계정보(CI)와 가상결제 코드도 포함돼요.",
       check: "조회 페이지에서 휴대전화 인증을 하면 내 유출 항목을 볼 수 있어요. 재발급 대상인데 아직 옛날 카드를 쓴다면 바로 바꾸세요.",
-      progress: "과징금 96억 2,000만 원을 받았어요. 피해자 9천 명 정도가 함께 소송하고 있어요.",
+      progress: "개인정보보호위원회에서 과징금 96억 2,000만 원을 받았어요. 금융위원회에서도 과징금 50억 원과 1.5개월 동안 새 회원을 받지 못하는 처분을 받았어요. 피해자 9천 명 정도가 함께 소송하고 있어요.",
       notice: [["조회", "https://www.lottecard.co.kr/app/LPMANAD_V300.lc"], ["공지", "https://www.lottecard.co.kr/app/LPEVNCA_V200.lc?newsSeq=3508"]],
       ask: ["1588-8100"],
-      sources: [["개인정보보호위원회", "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11878"], ["노컷뉴스", "https://www.nocutnews.co.kr/news/6447026"], ["결정문 정리", "https://datalaw.kr/sanctions/cases/2026-004-023/"], ["한국경제", "https://www.hankyung.com/article/2026070563951"]] },
+      sources: [["개인정보보호위원회", "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11878"], ["노컷뉴스", "https://www.nocutnews.co.kr/news/6447026"], ["결정문 정리", "https://datalaw.kr/sanctions/cases/2026-004-023/"], ["한국경제", "https://www.hankyung.com/article/2026070563951"], ["SBS Biz", "https://biz.sbs.co.kr/amp/article/20000325985"], ["뉴시스", "https://www.newsis.com/view/NISX20260731_0003732146"]] },
     { id: "louisvuitton", name: "루이비통", group: "쇼핑", date: "2025-06", dateKind: "사고", count: "약 360만 명", status: "confirmed",
       items: { name: "all", phone: "all", email: "all", birth: "all" },
       summary: "직원 컴퓨터가 악성코드에 걸려서 고객 관리 계정을 빼앗겼어요.",
@@ -975,9 +980,9 @@
       items: { name: "some", phone: "some", email: "some", addr: "some", birth: "some", rrn: "some", idno: "some", account: "some", card: "some", pw: "enc", id: "some", orders: "some" },
       summary: "고객의 소리에 올린 첨부파일이 유출됐어요. 주민등록번호와 여권번호, 거래내역과 잔고도 포함돼요. 계좌 비밀번호는 아주 일부만 해당되고 암호화된 채로 유출됐다고 해요.",
       check: "유출된 분들에게 따로 알렸어요. 홈페이지의 개인정보 유출 조회에서도 볼 수 있어요.",
-      progress: "유출된 고객에게 3만 원을 주고, 금융 피해는 전액 보상한다고 했어요. 2027년 1월에는 국내 주식 온라인 거래 수수료를 받지 않아요. 계좌 비밀번호가 유출된 고객에게는 모두 연락해서 비밀번호를 바꾸게 했다고 해요. 경찰이 수사에 앞서 사실관계를 확인하고 있어요.",
+      progress: "유출된 고객에게 3만 원을 주고, 금융 피해는 전액 보상한다고 했어요. 최대 1,000만 원까지 보장하는 보이스피싱 보험에도 1년 동안 회사가 대신 가입해줘요. 2027년 1월에는 국내 주식 온라인 거래 수수료를 받지 않아요. 계좌 비밀번호가 유출된 고객에게는 모두 연락해서 비밀번호를 바꾸게 했다고 해요. 경찰이 수사에 앞서 사실관계를 확인하고 있어요.",
       ask: ["https://www.samsungpop.com/"],
-      sources: [["디지털데일리", "https://www.ddaily.co.kr/page/view/2026120415402063245"], ["뉴스1", "https://www.news1.kr/finance/general-stock/6376889"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261208174044"], ["아시아경제", "https://view.asiae.co.kr/article/2026120817444218581"], ["한국경제", "https://www.hankyung.com/article/202612087076i"], ["전자신문", "https://www.etnews.com/20261213000001"]] },
+      sources: [["디지털데일리", "https://www.ddaily.co.kr/page/view/2026120415402063245"], ["뉴스1", "https://www.news1.kr/finance/general-stock/6376889"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261208174044"], ["아시아경제", "https://view.asiae.co.kr/article/2026120817444218581"], ["한국경제", "https://www.hankyung.com/article/202612087076i"], ["전자신문", "https://www.etnews.com/20261213000001"], ["비즈워치", "https://news.bizwatch.co.kr/article/market/2026/12/04/0031"], ["쿠키뉴스", "https://kukinews.com/article/view/kuk202612040157"]] },
     { id: "sema", name: "과학기술인공제회", alias: ["SEMA"], group: "금융", date: "2026-11-26", dateKind: "공개", count: "약 21만 건", status: "company",
       items: { name: "all", birth: "all", id: "all", phone: "all", email: "all", addr: "all", school: "all", rrn: "enc", pw: "enc" },
       base: { on: "2026-12-13", from: "https://www.sema.or.kr/sema/bbs/B0000022/view.do?nttId=150080&menuNo=200017&optn1=S", items: "name:all birth:all id:all phone:all email:all addr:all school:all rrn:enc pw:enc" },
