@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 기업 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-15T21:55";
+  const CHECKED = "2026-12-16T10:40";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -36,6 +36,14 @@
   };
 
   const INCIDENTS = [
+    { id: "cjlogistics", name: "CJ대한통운 오네", alias: ["CJ대한통운", "대한통운", "오네", "O-NE", "택배"], group: "그 외", date: "2026-11-18", dateKind: "공개", count: "규모 조사 중", status: "company",
+      items: { name: "some", addr: "some", phone: "some" },
+      base: { on: "2026-12-16", from: "https://www.cjlogistics.com/ko/newsroom/notice/NR_00001417", items: "name:some addr:some phone:some" },
+      summary: "운송장번호로 배송을 묻는 오네 챗봇에 11월 16일쯤 누군가 자동으로 대량 접근했어요. 택배를 받은 사람의 이름과 동 이름까지의 주소가 조회됐어요. 12월 15일 추가 공지에서 일부 전화번호도 유출됐다고 알렸어요.",
+      check: "누구의 정보가 유출됐는지 확인하고 있어요. 확인되면 따로 알려준다고 했어요. 택배 배송을 사칭한 문자와 전화는 의심하세요.",
+      ask: ["1855-0717", "cjl.csm@cj.net", "https://www.cjlogistics.com"],
+      notice: [["추가 공지", "https://www.cjlogistics.com/ko/newsroom/notice/NR_00001417"], ["공지", "https://www.cjlogistics.com/ko/newsroom/notice/NR_00001412"]],
+      sources: [["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=210268"], ["MTN", "https://news.mtn.co.kr/article/2026111817594394646"]] },
     { id: "poom", name: "품(POOM)", alias: ["아트박스", "ARTBOX", "poom"], group: "쇼핑", date: "2026-12-11", dateKind: "공개", count: "약 4만 6천 명", status: "company",
       items: { name: "all", id: "all", phone: "all", email: "all", pw: "enc" },
       base: { on: "2026-12-15", from: "https://www.poom.co.kr/counsel/initCstNotiMgmt.action?noti_no=202612008869", items: "name:all id:all phone:all email:all pw:enc" },
@@ -436,9 +444,10 @@
       items: { name: "some", account: "some", birth: "some", phone: "some", addr: "some", email: "some", school: "some", income: "some", orders: "some" },
       summary: "홈페이지에서 대출을 신청한 250명은 직장, 연 소득, 대출 금액까지 유출됐어요. 모바일로 계좌를 조회한 268명은 계좌번호와 잔액이 유출됐어요.",
       check: "유출된 분들에게 문자로 알렸어요. 모바일 홈페이지나 앱에서도 확인할 수 있어요.",
+      progress: "유출된 분들 모두에게 명의도용을 막는 서비스 1년 이용권을 줘요. 이용권은 2027년 12월 31일까지 등록할 수 있어요. 금융사기로 돈을 잃으면 최대 1,000만 원까지 보상받을 수 있어요.",
       notice: [["공지", "https://m.oksavingsbank.com/#/cust_ntc_nws"]],
       ask: ["1899-7979"],
-      sources: [["뉴데일리", "https://biz.newdaily.co.kr/site/data/html/2026/10/16/2026101600275.html"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261015143314"]] },
+      sources: [["뉴데일리", "https://biz.newdaily.co.kr/site/data/html/2026/10/16/2026101600275.html"], ["지디넷코리아", "https://zdnet.co.kr/view/?no=20261015143314"], ["아주경제", "https://www.ajunews.com/view/20261216092937220"], ["데일리안", "https://www.dailian.co.kr/news/view/1727885"]] },
     { id: "hanabank", name: "하나은행", group: "금융", date: "2026-10-02", dateKind: "공개", count: "89명", status: "company",
       items: { name: "all", rrn: "all", addr: "all", email: "all", phone: "all", school: "all" },
       base: { on: "2026-12-13", from: "https://www.kebhana.com/cont/news/news01/1528985_115430.jsp", items: "name:all rrn:all addr:all email:all phone:all school:all" },
@@ -823,10 +832,10 @@
       base: { on: "2026-12-13", from: "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11453", items: "phone:all sim:all" },
       summary: "가입자 정보를 저장한 서버가 악성코드에 걸려서 유심 인증키 등 25종이 유출됐어요.",
       check: "사고 뒤에 유심을 바꾼 적이 없다면 바꾸세요.",
-      progress: "과징금 1,347억 9,100만 원을 받고 취소 소송을 하고 있어요. 1인당 30만 원을 배상하라는 조정안을 받아들이지 않아 소송 중이에요.",
+      progress: "과징금 1,347억 9,100만 원을 받고 취소 소송을 하고 있어요. 1심 판결은 2027년 1월 21일에 나올 예정이에요. 1인당 30만 원을 배상하라는 조정안을 받아들이지 않아 소송 중이에요.",
       notice: [["공지", "https://m.tworld.co.kr/customer/svc-info/notice/view?ntcId=22564"]],
       ask: ["080-011-6000"],
-      sources: [["법률신문", "https://www.lawtimes.co.kr/news/articleView.html?idxno=230955"], ["개인정보보호위원회", "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11453"], ["노컷뉴스", "https://www.nocutnews.co.kr/news/6447026"], ["경향신문", "https://www.khan.co.kr/article/202610291642001/"], ["신아일보", "https://www.shinailbo.co.kr/news/articleView.html?idxno=5067170"]] },
+      sources: [["법률신문", "https://www.lawtimes.co.kr/news/articleView.html?idxno=230955"], ["개인정보보호위원회", "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11453"], ["노컷뉴스", "https://www.nocutnews.co.kr/news/6447026"], ["경향신문", "https://www.khan.co.kr/article/202610291642001/"], ["신아일보", "https://www.shinailbo.co.kr/news/articleView.html?idxno=5067170"], ["한스경제", "https://www.hansbiz.co.kr/news/articleView.html?idxno=894572"]] },
     { id: "gsshop", name: "GS샵", alias: ["GSSHOP", "지에스샵"], group: "쇼핑", date: "2025-02-27", dateKind: "공개", count: "158만 1,025명", status: "confirmed",
       items: { name: "some", phone: "some", addr: "some", id: "some", email: "some", birth: "some", pccc: "some", profile: "some" },
       summary: "다른 곳에서 유출된 아이디와 비밀번호로 로그인을 시도한 공격이에요. 결혼 여부와 결혼기념일도 유출됐어요. 입력하지 않은 정보는 빠져요.",
@@ -1240,13 +1249,13 @@
       notice: [["조회", "https://privacy.douzone.com/notice/incident-check.html"], ["공지", "https://privacy.douzone.com/notice/incident-info.html"]],
       ask: ["02-6233-0900", "help-security@douzone.com"],
       sources: [["MTN", "https://news.mtn.co.kr/article/2026110511112249187"]] },
-    { id: "douzoneerp", name: "더존 급여와 회계 프로그램", alias: ["더존비즈온", "위하고", "WEHAGO", "아마란스", "국기원", "더본코리아", "케이옥션", "에스티유니타스", "이스트시큐리티", "성현회계법인", "한국공항보안", "한국여자프로골프협회", "KLPGA", "T1", "노원문화재단", "광주여성가족재단", "전북문화관광재단", "서울시육아종합지원센터", "서울시공익활동지원센터", "국립박물관단지", "한국킨볼협회", "펫닥", "위드유", "재원푸드", "발렉스서비스", "티앤에스엔지니어링", "대성건설", "한국나가세", "대우에스티", "루닛"], group: "그 외", date: "2026-10-26", dateKind: "공개", count: "조사 중", status: "company",
+    { id: "douzoneerp", name: "더존 급여와 회계 프로그램", alias: ["더존비즈온", "위하고", "WEHAGO", "아마란스", "국기원", "더본코리아", "케이옥션", "에스티유니타스", "이스트시큐리티", "성현회계법인", "한국공항보안", "한국여자프로골프협회", "KLPGA", "T1", "노원문화재단", "광주여성가족재단", "전북문화관광재단", "서울시육아종합지원센터", "서울시공익활동지원센터", "국립박물관단지", "한국킨볼협회", "펫닥", "위드유", "재원푸드", "발렉스서비스", "티앤에스엔지니어링", "대성건설", "한국나가세", "대우에스티", "루닛", "인천국제공항보안", "인천공항시설관리", "KAC공항서비스"], group: "그 외", date: "2026-10-26", dateKind: "공개", count: "조사 중", status: "company",
       items: { name: "some", phone: "some", email: "some" },
-      summary: "회사들이 쓰는 급여와 회계 프로그램 Smart A 10이 뚫렸어요. 더존은 이름, 휴대전화번호, 이메일 같은 정보가 유출됐다고 알렸어요. 백업 서버도 뚫려 국기원, 더본코리아, 케이옥션 같은 곳이 주민등록번호와 계좌번호가 유출됐을 수 있다고 알렸어요. 백업 자료는 암호화돼 있었고, 곳마다 실제로 유출됐는지는 조사하고 있어요.",
+      summary: "회사들이 쓰는 급여와 회계 프로그램 Smart A 10이 뚫렸어요. 더존은 이름, 휴대전화번호, 이메일 같은 정보가 유출됐다고 알렸어요. 백업 서버도 뚫려 국기원, 더본코리아, 케이옥션 같은 곳이 주민등록번호와 계좌번호가 유출됐을 수 있다고 알렸어요. 백업 자료는 암호화돼 있었고, 곳마다 실제로 유출됐는지는 조사하고 있어요. 12월 10일에는 더존 클라우드센터에서 운영하던 인천국제공항보안의 인사 서버가 랜섬웨어에 감염돼 임직원 주민등록번호와 급여 정보가 유출됐을 수 있다고 알렸어요.",
       check: "유출 조회는 11월 30일까지만 됐어요. 궁금한 점은 더존에 물어보세요. 다니는 회사나 예전 회사에서 받은 안내도 확인해보세요.",
       ask: ["02-6233-0700", "ir-sec@douzone.com"],
       notice: [["공지", "https://privacy.douzone.com/notice/incident-info.html"]],
-      sources: [["머니투데이", "https://www.mt.co.kr/stock/2026/10/26/2026102617083317733"], ["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=147979"]] },
+      sources: [["머니투데이", "https://www.mt.co.kr/stock/2026/10/26/2026102617083317733"], ["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=147979"], ["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=210265"]] },
     { id: "lezhin", name: "레진코믹스", alias: ["레진엔터테인먼트"], group: "그 외", date: "2026-12-03", dateKind: "공개", count: "약 324만 건", status: "company",
       items: { id: "some", birth: "some", email: "some", name: "enc", phone: "enc", addr: "enc", account: "enc" },
       summary: "2024년 6월 이전에 가입한 회원 정보예요. 고객센터 문의 4만 9천 건도 유출됐어요.",
