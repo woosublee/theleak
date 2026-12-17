@@ -64,7 +64,7 @@ test("조합 위험: 한 곳에서 다 나간 경우와 합쳐야 생기는 경�
   assert.deepEqual(mix("skt"), []);
   const home = mix("coupang")[0];
   assert.deepEqual([home.id, home.together, home.certain], ["home", ["쿠팡"], false]);
-  const pay = mix("skt", "louisvuitton").find((c) => c.id === "payment");
+  const pay = mix("skt", "gs25").find((c) => c.id === "payment");
   assert.deepEqual([pay.together, pay.certain], [[], true]);
   assert.ok(!mix("coway").some((c) => c.id === "refund"), "번호 일부는 조합에 쓰지 않는다");
 });
