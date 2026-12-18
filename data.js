@@ -4,7 +4,7 @@
 // 로고는 icons/<id>.png. 없으면 logo: false를 적는다.
 // alias: 검색용 다른 이름(없어도 됨). notice: 유출을 알린 글만 [이름, 주소]로. 첫 화면 주소는 넣지 않는다.
 // ask: 물어볼 곳. 전화번호, 이메일, 홈페이지 주소를 순서대로 적는다. 공지에 적힌 전담 창구가 먼저다.
-// status: confirmed 당국 확인 / company 기업 발표 / unclear 미확정(할 일에 반영 안 함)
+// status: confirmed 당국 확인 / company 직접 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
   const CHECKED = "2026-12-18T23:03";
@@ -31,7 +31,7 @@
 
   const STATUS = {
     confirmed: { label: "당국 확인", desc: "정부가 조사해서 확인했어요." },
-    company: { label: "기업 발표", desc: "회사가 직접 알린 내용이에요. 조사하면서 바뀔 수 있어요." },
+    company: { label: "직접 발표", desc: "유출된 곳에서 직접 알린 내용이에요. 조사하면서 바뀔 수 있어요." },
     unclear: { label: "미확정", desc: "아직 확인되지 않아서 내 유출 정보에 넣지 않았어요." },
   };
 
