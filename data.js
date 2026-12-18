@@ -12,7 +12,7 @@
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
   // analytics에는 Cloudflare Web Analytics의 token을 적는다. 비어 있으면 방문자 수를 세지 않는다.
-  const SITE = { maker: "woosublee", github: "https://github.com/woosublee/theleak", mail: "", kakao: "3ac7633b77123fbfa546e304760dd55f", analytics: "7046bed06e734ec4aa6f24d732aa422d" };
+  const SITE = { maker: "woosublee", github: "https://github.com/woosublee/theleak", mail: "", kakao: "3ac7633b77123fbfa546e304760dd55f", analytics: "f431b1a622fd4d74b9cefd04970e1136" };
 
   const ITEMS = {
     name: "이름", phone: "휴대전화번호", email: "이메일", addr: "주소", door: "공동현관 비밀번호",
