@@ -212,9 +212,13 @@
     return names.slice(0, 3).join(", ") + (names.length > 3 ? ` 외 ${names.length - 3}가지` : "");
   };
 
+  // 같은 서비스의 다른 사고는 별칭이 첫 사고에만 있을 수 있어 함께 찾는다.
+  const parentOf = (i) => services.find((s) => s.id === serviceOf(i)) || i;
+
   function renderLog() {
     const openIds = new Set([...document.querySelectorAll("#log details[open]")].map((d) => d.dataset.id));
-    const base = sorted.filter((i) => (!onlyMine || picked.has(serviceOf(i))) && (!year || yearOf(i) === year));
+    const q = $("log-find").value.trim();
+    const base = sorted.filter((i) => (!q || found(i, q) || found(parentOf(i), q)) && (!onlyMine || picked.has(serviceOf(i))) && (!year || yearOf(i) === year));
     const list = base.filter((i) => !status || i.status === status);
     for (const b of $("status").children) {
       b.setAttribute("aria-pressed", b.dataset.status === status);
@@ -273,6 +277,7 @@
     if (href) { $(id).href = href; $(id).parentElement.hidden = false; }
   }
   $("find").addEventListener("input", search);
+  $("log-find").addEventListener("input", renderLog);
   $("share").addEventListener("click", () => toggleShare($("share-menu").hidden));
   $("share-link").addEventListener("click", () => pickShare(() => copyLink("링크를 복사했어요.")));
   $("share-kakao").addEventListener("click", () => pickShare(shareKakao));
