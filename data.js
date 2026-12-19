@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 직접 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-19T11:31";
+  const CHECKED = "2026-12-20T02:14";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -36,6 +36,30 @@
   };
 
   const INCIDENTS = [
+    { id: "teps", name: "텝스", alias: ["TEPS", "서울대 텝스", "텝스관리위원회", "영어시험"], group: "교육", date: "2026-12-19", dateKind: "공개", count: "규모 미공개", status: "company",
+      items: { id: "all", name: "all", birth: "all", phone: "all" },
+      base: { on: "2026-12-20", from: "https://blog.naver.com/tepsblog/224522538431", items: "id:all name:all birth:all phone:all" },
+      summary: "서울대학교가 만든 영어시험이에요. 12월 14일부터 16일까지 누군가 홈페이지를 공격해 회원 정보가 유출됐어요. 위원회는 17일에 알게 됐어요. 회원가입 일시와 내부 관리용 고유번호도 포함돼요.",
+      check: "유출이 확인된 회원에게 12월 19일에 문자로 따로 알린다고 했어요. 홈페이지는 보안 점검 때문에 닫혀 있어요. 다시 열리면 비밀번호를 바꾸세요. 같은 비밀번호를 쓰는 곳이 있다면 모두 바꾸세요.",
+      ask: ["02-886-3330", "tepsup@snu.ac.kr"],
+      notice: [["공지", "https://blog.naver.com/tepsblog/224522538431"]],
+      sources: [["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=148111"], ["SBS", "https://news.sbs.co.kr/news/endPage.do?news_id=N1008900734"]] },
+    { id: "kyobosociety", name: "교보문고 학회 홈페이지", alias: ["교보문고 학술논문", "교보문고 스콜라", "학회", "연구소", "한국고고학회", "영남고고학회", "부산고고학회", "이중언어학회", "한국국어교육학회", "학습자중심교과교육학회", "글로벌경영학회", "한국노년교육학회", "한국상고사학회", "한국동양철학회", "한국사회언어학회", "한국생성문법학회", "중국인문학회", "제주학회"], group: "교육", date: "2026-12-19", dateKind: "공개", count: "규모 미공개", status: "company",
+      items: { id: "some", pw: "some", name: "some", email: "some", birth: "some", phone: "some", school: "some" },
+      base: { on: "2026-12-20", from: "https://www.yngogo.or.kr/subList/32000001120?pmode=detail&nttSeq=99999", items: "id:some pw:some name:some email:some birth:some phone:some school:some" },
+      summary: "교보문고가 학회와 연구소에 만들어준 홈페이지의 회원 정보가 유출됐어요. 12월 9일에 이상한 접속을 발견했고, 16일에 유출을 확인했어요. 비밀번호는 암호화된 상태였지만, 일부는 암호화되지 않은 채 유출됐어요. 온라인 논문투고 아이디와 회원번호도 포함돼요. 기사에 따르면 같은 안내문을 올린 학회와 연구소가 42곳이에요. 교보문고 인터넷서점과는 다른 시스템이에요.",
+      check: "사람마다 유출된 항목이 달라요. 가입한 학회 홈페이지의 공지사항을 확인하고, 내 유출 항목은 교보문고에 물어보세요. 학회 홈페이지와 같은 비밀번호를 쓰는 곳이 있다면 모두 바꾸세요.",
+      ask: ["02-3156-3836", "scholar@kyobobook.com"],
+      notice: [["공지", "https://www.yngogo.or.kr/subList/32000001120?pmode=detail&nttSeq=99999"]],
+      sources: [["내외경제TV", "https://www.nbntv.co.kr/news/articleView.html?idxno=4029391"], ["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=210366"]] },
+    { id: "h1club", name: "H1 클럽", alias: ["H1 CLUB", "에이치원클럽", "호반", "호반써밋", "덕평CC", "골프장"], group: "그 외", date: "2026-12-19", dateKind: "공개", count: "규모 미공개", status: "company",
+      items: { name: "some", phone: "some", addr: "some", email: "some", rrn: "some" },
+      base: { on: "2026-12-20", from: "https://www.h1club.co.kr/html/board/notice_view.asp?BOARDPID=499", items: "name:some phone:some addr:some email:some rrn:some" },
+      summary: "경기도 이천에 있는 호반그룹 골프장이에요. 12월 13일부터 14일까지 누군가 홈페이지를 통해 회원 정보에 몰래 접근했어요. 회사는 17일에 알게 됐어요. 주민등록번호가 유출된 사람도 있어요. 회원번호도 포함돼요. 예약 정보도 유출됐는지 확인하고 있어요.",
+      check: "사람마다 유출된 항목이 달라요. 전담 창구에 물어보면 내 유출 항목을 확인할 수 있어요.",
+      ask: ["031-640-8212", "red@hobangolf.co.kr"],
+      notice: [["공지", "https://www.h1club.co.kr/html/board/notice_view.asp?BOARDPID=499"]],
+      sources: [["전자신문", "https://www.etnews.com/20261219000064"]] },
     { id: "hancomwith", name: "한컴위드", alias: ["한글과컴퓨터", "한컴"], group: "그 외", date: "2026-12-18", dateKind: "공개", count: "2만 5,903건", status: "company",
       items: { name: "some", birth: "some", phone: "some", email: "some", addr: "some", school: "some" },
       base: { on: "2026-12-19", from: "https://www.hancomwith.com/about/release.php?ptype=view&idx=667&page=1&code=release", items: "name:some birth:some phone:some email:some addr:some school:some" },
