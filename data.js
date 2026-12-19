@@ -7,7 +7,7 @@
 // status: confirmed 당국 확인 / company 직접 발표 / unclear 미확정(할 일에 반영 안 함)
 // base: 원문을 직접 읽고 확정한 기록. 화면에는 나오지 않는다. 없으면 기사 기준. 적는 법은 UPDATE.md.
 (function (root) {
-  const CHECKED = "2026-12-20T02:36";
+  const CHECKED = "2026-12-20T02:45";
 
   // 푸터에 나오는 정보. 비워 두면 그 버튼은 안 나온다.
   // kakao에는 Kakao Developers의 JavaScript 키를 적는다. 비어 있으면 카카오톡 버튼이 링크를 복사하거나 휴대전화의 공유 창을 연다.
@@ -36,6 +36,33 @@
   };
 
   const INCIDENTS = [
+    { id: "flybit", name: "플라이빗", alias: ["Flybit", "한국디지털거래소", "가상자산", "코인"], group: "금융", date: "2026-11-05", dateKind: "공개", count: "40명", status: "company",
+      items: { name: "all", rrn: "some", birth: "some", phone: "some" },
+      base: { on: "2026-12-20", from: "https://flybit.zendesk.com/hc/ko/articles/64003433857817", items: "name:all rrn:some birth:some phone:some" },
+      summary: "가상자산 거래소예요. 회사가 쓰는 외부 업무 시스템이 뚫려, 세금을 걷는 기관이 보낸 메일의 첨부파일이 유출됐어요. 주민등록번호나 생년월일이 포함돼요. 일부는 납세 관련 정보도 유출됐어요. 고객 자산은 안전하다고 해요.",
+      check: "조회 페이지에서 유출됐는지 볼 수 있어요. 연락처가 있는 분에게는 이메일이나 문자로 알린다고 했어요.",
+      progress: "회사가 경찰에 수사를 의뢰했어요.",
+      ask: ["customer@flybit.com"],
+      notice: [["조회", "https://info-check.flybit.com/"], ["공지", "https://flybit.zendesk.com/hc/ko/articles/64003433857817"]],
+      sources: [["노컷뉴스", "https://www.nocutnews.co.kr/news/6606419"], ["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=209855"]] },
+    { id: "hygood", name: "한양증권", group: "금융", date: "2026-11-03", dateKind: "공개", count: "31건", status: "company",
+      items: { name: "some", account: "some", phone: "some", addr: "some", birth: "some", email: "some", rrn: "some", idno: "some" },
+      summary: "10월 29일에 회사가 쓰는 외부 업무 시스템이 뚫렸어요. 고객 정보 15건, 임직원 관련 정보 2건, 그 밖의 개인정보 14건이에요. 주민등록번호가 포함된 건 3건이에요.",
+      check: "유출된 분들에게 따로 알리고 있어요. 사람마다 유출된 항목이 달라요. 궁금한 점은 고객센터에 물어보세요.",
+      ask: ["1588-2145", "https://www.hygood.co.kr"],
+      sources: [["내일신문", "https://www.naeil.com/news/read/607419"], ["시사오늘", "https://www.sisaon.co.kr/news/articleView.html?idxno=206613"]] },
+    { id: "dbsavings", name: "DB저축은행", group: "금융", date: "2026-10-16", dateKind: "공개", count: "142명", status: "company",
+      items: { name: "all", id: "all", rrn: "all", phone: "all" },
+      summary: "퇴직자를 포함한 임직원 122명과 외주 인력 20명의 정보예요. 은행은 외주 인력을 통해 유출된 것으로 추정된다고 금융감독원에 보고했어요. 유출된 정보로 대출 한도를 조회하려는 시도가 있었지만 모두 막았다고 해요. 일반 고객의 정보가 유출된 건 확인되지 않았어요.",
+      check: "유출된 분들에게 문자로 알렸어요. DB저축은행에서 일했거나 전산 사업에 참여했다면 해당될 수 있어요. 내가 신청하지 않은 대출이 있는지 확인해보세요.",
+      ask: ["1600-4902", "https://www.idbsb.com"],
+      sources: [["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=146470"], ["뉴스1", "https://www.news1.kr/finance/general-finance/6322233"], ["한스경제", "https://www.hansbiz.co.kr/news/articleView.html?idxno=889472"]] },
+    { id: "letterb-2610", of: "letterb", name: "바른손카드 모바일 청첩장", alias: ["바른컴퍼니", "바른손몰", "프리미어페이퍼", "더카드", "비핸즈카드"], group: "쇼핑", date: "2026-10-10", dateKind: "공개", count: "유출 여부 조사 중", status: "unclear",
+      items: {},
+      summary: "2025년 11월과 12월에 누군가 데이터베이스에 몰래 들어와 청첩장 제목을 바꿨어요. 회사는 2026년 10월 7일에 알게 됐어요. 2016년부터 2021년까지 만든 모바일 청첩장의 이름, 휴대전화번호, 축의금 계좌번호가 유출됐을 수 있다고 해요. 12월에 알린 사고와는 다른 사고예요.",
+      check: "실제로 유출됐는지는 확인되지 않았어요. 축의금 계좌나 청첩장을 이유로 링크를 보내는 연락은 의심하세요. 궁금한 점은 고객센터에 물어보세요.",
+      ask: ["1644-0708"],
+      sources: [["지디넷코리아", "https://zdnet.co.kr/view/?no=20261011095512"], ["월간조선", "https://monthly.chosun.com/news/articleView.html?idxno=72191"]] },
     { id: "teps", name: "텝스", alias: ["TEPS", "서울대 텝스", "텝스관리위원회", "영어시험"], group: "교육", date: "2026-12-19", dateKind: "공개", count: "규모 미공개", status: "company",
       items: { id: "all", name: "all", birth: "all", phone: "all" },
       base: { on: "2026-12-20", from: "https://blog.naver.com/tepsblog/224522538431", items: "id:all name:all birth:all phone:all" },
