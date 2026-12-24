@@ -10,6 +10,8 @@ test("사건 데이터 형식", () => {
     assert.ok(i.date <= D.CHECKED.slice(0, 10), `${i.id} 미래 날짜`);
     assert.ok(["공개", "사고", "처분"].includes(i.dateKind), i.id);
     assert.ok(D.STATUS[i.status], i.id);
+    assert.ok(D.GROUPS.includes(i.group), `${i.id} 모르는 분류 ${i.group}`);
+    if (i.of) assert.equal(i.group, D.INCIDENTS.find((j) => j.id === i.of).group, `${i.id} 분류가 서로 다름`);
     for (const k of ["name", "group", "count", "summary", "check"]) assert.ok(i[k], `${i.id}.${k}`);
     for (const [k, v] of Object.entries(i.items)) {
       assert.ok(D.ITEMS[k], `${i.id} 모르는 항목 ${k}`);

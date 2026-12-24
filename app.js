@@ -1,5 +1,5 @@
 (function () {
-  const { CHECKED, SITE, ITEMS, RANK, REPLACEABLE, STATUS, INCIDENTS, COMBOS, ACTIONS, SCAMS } = window.LEAK_DATA;
+  const { CHECKED, SITE, GROUPS, ITEMS, RANK, REPLACEABLE, STATUS, INCIDENTS, COMBOS, ACTIONS, SCAMS } = window.LEAK_DATA;
   const { sizeOf, serviceOf, exposure, match, combine, byDateDesc, formatDate, formatStamp, found } = window.LEAK_LOGIC;
   const $ = (id) => document.getElementById(id);
   const LEVEL = { some: "일부", enc: "암호화", frag: "번호 일부" };
@@ -60,7 +60,7 @@
   const picked = new Set([...load("leak.picked")].filter((id) => known.has(id)));
   const done = load("leak.done");
   const sorted = [...INCIDENTS].sort(byDateDesc);
-  let onlyMine = false, status = "", year = "", shown = "쇼핑";
+  let onlyMine = false, status = "", year = "", shown = GROUPS[0];
 
   // 같은 서비스의 체크박스가 여러 곳에 있을 수 있어서 data-id로 묶는다.
   const pickBox = (i) => el("input", {
@@ -72,10 +72,9 @@
   function buildPicker() {
     const groups = new Map();
     for (const i of services) groups.set(i.group, [...(groups.get(i.group) || []), i]);
-    const order = ["쇼핑", "금융", "통신과 공공", "교육", "그 외"];
-    const tab = (group) => $("groups").append(el("label", {}, el("input", { type: "radio", name: "group", value: group, checked: group === shown, onchange: () => { shown = group; $("find").value = ""; search(); } }), el("span", {}, group)));
+    const tab = (group) => $("groups").append(el("label", {}, el("input", { type: "radio", name: "group", value: group, checked: group === shown, onchange: (e) => { shown = group; e.target.parentElement.scrollIntoView({ block: "nearest", inline: "center" }); $("find").value = ""; search(); } }), el("span", {}, group)));
     tab("전체");
-    for (const [group, list] of [...groups].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))) {
+    for (const [group, list] of [...groups].sort((a, b) => GROUPS.indexOf(a[0]) - GROUPS.indexOf(b[0]))) {
       list.sort((a, b) => a.name.localeCompare(b.name, "ko"));
       tab(group);
       $("picker").append(el("fieldset", { "data-group": group }, el("legend", {}, group), el("div", { class: "options" },

@@ -174,7 +174,7 @@ node -e 'const D=require("./data.js").INCIDENTS;const n=D.filter(i=>!i.base);con
 ## 새 사고 적기
 
 ```js
-{ id: "myshop", name: "마이샵", alias: ["myshop"], group: "쇼핑", date: "2026-12-12", dateKind: "공개", count: "약 57만 명", status: "company",
+{ id: "myshop", name: "마이샵", alias: ["myshop"], group: "쇼핑몰", date: "2026-12-12", dateKind: "공개", count: "약 57만 명", status: "company",
   items: { name: "all", phone: "all", pw: "enc", card: "frag" },
   summary: "12월 9일에 누군가 시스템에 몰래 들어와 고객 정보를 봤어요.",
   check: "홈페이지에 로그인하면 내 유출 항목을 볼 수 있어요.",
@@ -188,7 +188,7 @@ node -e 'const D=require("./data.js").INCIDENTS;const n=D.filter(i=>!i.base);con
 | `id` | 영문 소문자와 숫자. 한 번 정하면 바꾸지 않는다(이용자가 고른 내용이 이 값으로 저장된다). |
 | `name` | 사람들이 부르는 이름 |
 | `alias` | 검색에 걸릴 다른 이름. 없으면 뺀다. |
-| `group` | 쇼핑, 금융, 통신과 공공, 교육, 그 외 |
+| `group` | `data.js`의 `GROUPS`에 있는 것만. 가장 가까운 분류를 고르고 맞는 곳이 없을 때만 그 외. 병원에 맡긴 결제처럼 헷갈리면 이용자가 아는 이름을 기준으로 한다 |
 | `date` | 날짜를 모르면 `2026-12`처럼 월까지만 |
 | `dateKind` | 공개(회사가 알린 날), 사고(사고가 난 날), 처분(당국이 처분한 날) |
 | `count` | 명, 건, 계정을 원문 그대로. 모르면 "규모 미공개" |
