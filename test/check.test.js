@@ -46,7 +46,7 @@ test("서비스마다 로고 파일이 있다", () => {
   const { existsSync } = require("node:fs");
   for (const i of D.INCIDENTS.filter((i) => !i.of)) {
     const has = existsSync(`${__dirname}/../icons/${i.id}.png`);
-    assert.equal(has, i.logo !== false, `${i.id}: icons/${i.id}.png를 넣거나 logo: false를 적어주세요`);
+    assert.ok(has && i.logo !== false, `${i.id}: icons/${i.id}.png를 넣어주세요. 만드는 법은 UPDATE.md의 "로고 넣기"에 있습니다`);
   }
 });
 test("고른 서비스의 할 일만 나온다", () => {
